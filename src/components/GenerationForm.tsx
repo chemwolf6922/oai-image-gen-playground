@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import { useImagePreview } from './ImagePreviewProvider';
 import type { QualityKey, ReferenceImage, SizeKey } from '@/lib/types';
 import { fileToPngBase64, pngDataUrl, uuid } from '@/lib/util';
 
@@ -46,6 +47,7 @@ export function GenerationForm({
 }: Props) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [importError, setImportError] = useState<string | null>(null);
+  const preview = useImagePreview();
 
   const update = <K extends keyof GenerationFormValues>(
     key: K,
@@ -164,7 +166,8 @@ export function GenerationForm({
                 <img
                   src={pngDataUrl(img.dataBase64)}
                   alt={img.name}
-                  className="h-full w-full object-cover"
+                  onClick={() => preview.open(pngDataUrl(img.dataBase64), img.name)}
+                  className="h-full w-full cursor-zoom-in object-cover"
                 />
                 <button
                   type="button"

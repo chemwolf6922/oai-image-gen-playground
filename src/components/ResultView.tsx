@@ -1,5 +1,6 @@
 'use client';
 
+import { useImagePreview } from './ImagePreviewProvider';
 import type { SessionRecord } from '@/lib/types';
 import { pngDataUrl } from '@/lib/util';
 
@@ -23,6 +24,7 @@ function Spinner() {
 }
 
 export function ResultView({ session, onUseAsReference }: Props) {
+  const preview = useImagePreview();
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
@@ -57,7 +59,10 @@ export function ResultView({ session, onUseAsReference }: Props) {
           <img
             src={pngDataUrl(session.finalPngBase64)}
             alt="Generated"
-            className="max-h-[70vh] max-w-full rounded object-contain"
+            onClick={() =>
+              preview.open(pngDataUrl(session.finalPngBase64!), 'Generated image')
+            }
+            className="max-h-[70vh] max-w-full cursor-zoom-in rounded object-contain"
           />
         ) : (
           <div className="py-12 text-sm text-[var(--fg-faint)]">

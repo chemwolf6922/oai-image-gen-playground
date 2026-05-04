@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GenerationForm, type GenerationFormValues } from '@/components/GenerationForm';
+import { ImagePreviewProvider } from '@/components/ImagePreviewProvider';
 import { ModelSetupDialog } from '@/components/ModelSetupDialog';
 import { ResultView } from '@/components/ResultView';
 import { SessionList } from '@/components/SessionList';
@@ -196,7 +197,8 @@ export default function HomePage() {
   const viewingExisting = !!activeSession;
 
   return (
-    <main className="flex h-screen overflow-hidden">
+    <ImagePreviewProvider>
+      <main className="flex h-screen overflow-hidden">
       <SessionList
         sessions={sessions}
         activeId={activeId}
@@ -212,7 +214,7 @@ export default function HomePage() {
       <section className="flex-1 overflow-y-auto">
         <div className="mx-auto flex max-w-5xl flex-col gap-6 p-6">
           <header className="flex items-center justify-between">
-            <h1 className="text-lg font-semibold">AOAI Image Playground</h1>
+            <h1 className="text-lg font-semibold">Image generation playground</h1>
           </header>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -249,6 +251,7 @@ export default function HomePage() {
         onClose={config ? () => setSetupOpen(false) : undefined}
         onSave={handleSaveConfig}
       />
-    </main>
+      </main>
+    </ImagePreviewProvider>
   );
 }

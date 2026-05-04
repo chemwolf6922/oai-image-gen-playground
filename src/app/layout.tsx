@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'AOAI Image Playground',
+  title: 'Image generation playground',
   description: 'Client-side image generation playground for Azure OpenAI gpt-image deployments.',
 };
 
