@@ -187,7 +187,7 @@ export default function HomePage() {
   // SSR / first-paint placeholder (avoids hydration mismatch on dynamic data).
   if (!hydrated) {
     return (
-      <main className="flex min-h-screen items-center justify-center text-white/40">
+      <main className="flex min-h-screen items-center justify-center text-[var(--fg-faint)]">
         Loading…
       </main>
     );
@@ -216,7 +216,7 @@ export default function HomePage() {
           </header>
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-            <div className="rounded-lg border border-white/10 bg-[#13161b] p-4">
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
               <GenerationForm
                 values={form}
                 onChange={setForm}
@@ -227,8 +227,8 @@ export default function HomePage() {
               />
             </div>
 
-            <div className="rounded-lg border border-white/10 bg-[#13161b] p-4">
-              {activeSession ? (
+            {activeSession && (
+              <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4">
                 <ResultView
                   session={activeSession}
                   onUseAsReference={
@@ -237,13 +237,8 @@ export default function HomePage() {
                       : undefined
                   }
                 />
-              ) : (
-                <div className="py-16 text-center text-sm text-white/40">
-                  No session selected. Fill in a prompt and hit{' '}
-                  <span className="text-white/70">Generate</span>.
-                </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </section>

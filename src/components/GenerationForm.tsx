@@ -88,23 +88,23 @@ export function GenerationForm({
   return (
     <div className="space-y-4">
       <label className="block">
-        <div className="mb-1 text-sm text-white/80">Prompt</div>
+        <div className="mb-1 text-sm text-[var(--fg-muted)]">Prompt</div>
         <textarea
           value={values.prompt}
           onChange={(e) => update('prompt', e.target.value)}
           rows={4}
           placeholder="Describe the image you want…"
-          className="w-full resize-y rounded-md border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-blue-500"
+          className="w-full resize-y rounded-md border border-[var(--border)] bg-[var(--input-bg)] px-3 py-2 text-sm text-[var(--fg)] outline-none focus:border-blue-500"
         />
       </label>
 
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
-          <div className="mb-1 text-sm text-white/80">Size</div>
+          <div className="mb-1 text-sm text-[var(--fg-muted)]">Size</div>
           <select
             value={values.size}
             onChange={(e) => update('size', e.target.value as SizeKey)}
-            className="w-full rounded-md border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-blue-500"
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--input-bg)] px-3 py-2 text-sm text-[var(--fg)] outline-none focus:border-blue-500"
           >
             {SIZES.map((s) => (
               <option key={s.value} value={s.value}>
@@ -115,11 +115,11 @@ export function GenerationForm({
         </label>
 
         <label className="block">
-          <div className="mb-1 text-sm text-white/80">Quality</div>
+          <div className="mb-1 text-sm text-[var(--fg-muted)]">Quality</div>
           <select
             value={values.quality}
             onChange={(e) => update('quality', e.target.value as QualityKey)}
-            className="w-full rounded-md border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none focus:border-blue-500"
+            className="w-full rounded-md border border-[var(--border)] bg-[var(--input-bg)] px-3 py-2 text-sm text-[var(--fg)] outline-none focus:border-blue-500"
           >
             {QUALITIES.map((q) => (
               <option key={q.value} value={q.value}>
@@ -131,12 +131,12 @@ export function GenerationForm({
       </div>
 
       <div>
-        <div className="mb-1 flex items-center justify-between text-sm text-white/80">
+        <div className="mb-1 flex items-center justify-between text-sm text-[var(--fg-muted)]">
           <span>Reference images (optional)</span>
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="rounded-md border border-white/10 px-2 py-1 text-xs text-white/80 hover:bg-white/5"
+            className="rounded-md border border-[var(--border)] px-2 py-1 text-xs text-[var(--fg-muted)] hover:bg-[var(--hover)]"
           >
             + Add image
           </button>
@@ -150,7 +150,7 @@ export function GenerationForm({
           />
         </div>
         {values.referenceImages.length === 0 ? (
-          <div className="rounded-md border border-dashed border-white/10 p-3 text-xs text-white/50">
+          <div className="rounded-md border border-dashed border-[var(--border)] p-3 text-xs text-[var(--fg-subtle)]">
             None added.
           </div>
         ) : (
@@ -158,7 +158,7 @@ export function GenerationForm({
             {values.referenceImages.map((img) => (
               <div
                 key={img.id}
-                className="relative h-20 w-20 overflow-hidden rounded-md border border-white/10 bg-black/30"
+                className="relative h-20 w-20 overflow-hidden rounded-md border border-[var(--border)] bg-[var(--input-bg)]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -179,7 +179,7 @@ export function GenerationForm({
           </div>
         )}
         {importError && (
-          <div className="mt-2 text-xs text-red-300">{importError}</div>
+          <div className="mt-2 text-xs text-red-600 dark:text-red-300">{importError}</div>
         )}
       </div>
 
@@ -188,7 +188,7 @@ export function GenerationForm({
           type="button"
           onClick={onSubmit}
           disabled={busy || !values.prompt.trim()}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium hover:bg-blue-500"
+          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-500"
         >
           {busy
             ? 'Generating…'
@@ -200,7 +200,7 @@ export function GenerationForm({
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-md border border-white/10 px-3 py-2 text-sm text-white/80 hover:bg-white/5"
+            className="rounded-md border border-[var(--border)] px-3 py-2 text-sm text-[var(--fg-muted)] hover:bg-[var(--hover)]"
           >
             Cancel
           </button>

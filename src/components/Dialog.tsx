@@ -56,15 +56,15 @@ export function Dialog({
       aria-label={title}
     >
       <div
-        className={`w-full ${width} mx-4 rounded-xl border border-white/10 bg-[#15181d] shadow-2xl`}
+        className={`w-full ${width} mx-4 rounded-xl border border-[var(--border)] bg-[var(--surface-3)] shadow-2xl`}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-          <h2 className="text-base font-semibold">{title}</h2>
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
+          <h2 className="text-base font-semibold text-[var(--fg)]">{title}</h2>
           {dismissable && onClose && (
             <button
               type="button"
               onClick={onClose}
-              className="rounded p-1 text-white/60 hover:bg-white/10 hover:text-white"
+              className="rounded p-1 text-[var(--fg-subtle)] hover:bg-[var(--hover-strong)] hover:text-[var(--fg)]"
               aria-label="Close"
             >
               <svg
@@ -82,7 +82,7 @@ export function Dialog({
         </div>
         <div className="px-5 py-4">{children}</div>
         {footer && (
-          <div className="flex justify-end gap-2 border-t border-white/10 bg-black/20 px-5 py-3">
+          <div className="flex justify-end gap-2 border-t border-[var(--border)] bg-[var(--footer-bg)] px-5 py-3">
             {footer}
           </div>
         )}

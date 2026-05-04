@@ -2,15 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme tokens. Light is default; dark applies via prefers-color-scheme. */
 :root {
-  color-scheme: dark;
+  --bg: #f5f6f8;
+  --surface: #ffffff;       /* main panels */
+  --surface-2: #fafbfc;     /* sidebar */
+  --surface-3: #ffffff;     /* dialog */
+  --input-bg: rgba(0, 0, 0, 0.04);
+  --footer-bg: rgba(0, 0, 0, 0.025);
+  --border: rgba(0, 0, 0, 0.10);
+  --border-strong: rgba(0, 0, 0, 0.18);
+  --hover: rgba(0, 0, 0, 0.05);
+  --hover-strong: rgba(0, 0, 0, 0.10);
+  --fg: #1a1d22;
+  --fg-muted: rgba(26, 29, 34, 0.72);
+  --fg-subtle: rgba(26, 29, 34, 0.55);
+  --fg-faint: rgba(26, 29, 34, 0.40);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b0d10;
+    --surface: #13161b;
+    --surface-2: #0f1216;
+    --surface-3: #15181d;
+    --input-bg: rgba(0, 0, 0, 0.30);
+    --footer-bg: rgba(0, 0, 0, 0.20);
+    --border: rgba(255, 255, 255, 0.10);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --hover: rgba(255, 255, 255, 0.05);
+    --hover-strong: rgba(255, 255, 255, 0.10);
+    --fg: #e6e8eb;
+    --fg-muted: rgba(230, 232, 235, 0.78);
+    --fg-subtle: rgba(230, 232, 235, 0.58);
+    --fg-faint: rgba(230, 232, 235, 0.42);
+    color-scheme: dark;
+  }
 }
 
 html,
 body {
   height: 100%;
-  background: #0b0d10;
-  color: #e6e8eb;
+  background: var(--bg);
+  color: var(--fg);
 }
 
 button {
@@ -27,9 +62,9 @@ button:disabled {
   width: 8px;
 }
 .scroll-thin::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--border-strong);
   border-radius: 4px;
 }
 .scroll-thin::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--fg-faint);
 }
